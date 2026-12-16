@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Worki
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| LearningWithoutForgetting | M01 perception.detection | supervised (continual) + old-model outputs | from_scratch | pass | 0.449 mean over 3 seeds (range 0.428 - 0.466) |
+| LearningWithoutForgetting | M01 perception.detection | supervised (continual) + old-model outputs | from_scratch | pass | 0.441 mean over 4 seeds (range 0.416 - 0.466) |
 
 ## Method
 
@@ -23,6 +23,7 @@ Paper: Li & Hoiem, Learning without Forgetting, ECCV 2016 (arXiv:1606.09282)
 | cl_b_lwf | 777 | pass | mAP50_FL36_36cls | 0.466 | 3.603 -> 1.930 | 0.69 | map50_old=0.362, map50_new=0.505, forgetting=0.073, sec_per_epoch=122.300, peak_vram_gb=0.900 |
 | cl_b_lwf_s778 | 778 | pass | mAP50_FL36_36cls | 0.452 | 3.559 -> 1.848 | 0.67 | map50_old=0.322, map50_new=0.502, forgetting=0.070, sec_per_epoch=118.900, peak_vram_gb=0.900 |
 | cl_b_lwf_s779 | 779 | pass | mAP50_FL36_36cls | 0.428 | 3.578 -> 1.984 | 0.71 | map50_old=0.313, map50_new=0.472, forgetting=0.053, sec_per_epoch=126.000, peak_vram_gb=0.900 |
+| cl_b_lwf_s780 | 780 | pass | mAP50_FL36_36cls | 0.416 | 3.501 -> 1.950 | 0.71 | map50_old=0.337, map50_new=0.446, forgetting=0.097, sec_per_epoch=126.600, peak_vram_gb=0.900 |
 
 Reference - stage A (Fashion 0-9):
 
@@ -31,6 +32,7 @@ Reference - stage A (Fashion 0-9):
 | cl_a_fashion | 777 | pass | mAP50_old10 | 0.435 | 36.068 -> 1.084 | 0.55 | map50_old=0.435, sec_per_epoch=97.400, peak_vram_gb=0.840 |
 | cl_a_fashion_s778 | 778 | pass | mAP50_old10 | 0.392 | 37.831 -> 1.067 | 0.54 | map50_old=0.392, sec_per_epoch=97.000, peak_vram_gb=0.840 |
 | cl_a_fashion_s779 | 779 | pass | mAP50_old10 | 0.366 | 35.419 -> 1.127 | 0.54 | map50_old=0.366, sec_per_epoch=95.900, peak_vram_gb=0.840 |
+| cl_a_fashion_s780 | 780 | pass | mAP50_old10 | 0.434 | 35.049 -> 1.124 | 0.57 | map50_old=0.434, sec_per_epoch=102.000, peak_vram_gb=0.840 |
 
 Reference - plain fine-tuning:
 
@@ -39,6 +41,7 @@ Reference - plain fine-tuning:
 | cl_b_ft | 777 | pass | mAP50_FL36_36cls | 0.444 | 2.451 -> 0.912 | 0.56 | map50_old=0.000, map50_new=0.615, forgetting=0.435, sec_per_epoch=99.100, peak_vram_gb=0.840 |
 | cl_b_ft_s778 | 778 | pass | mAP50_FL36_36cls | 0.464 | 2.405 -> 0.888 | 0.55 | map50_old=0.000, map50_new=0.643, forgetting=0.392, sec_per_epoch=97.100, peak_vram_gb=0.840 |
 | cl_b_ft_s779 | 779 | pass | mAP50_FL36_36cls | 0.444 | 2.369 -> 0.941 | 0.55 | map50_old=0.000, map50_new=0.615, forgetting=0.366, sec_per_epoch=97.100, peak_vram_gb=0.840 |
+| cl_b_ft_s780 | 780 | pass | mAP50_FL36_36cls | 0.470 | 2.276 -> 0.918 | 0.58 | map50_old=0.000, map50_new=0.651, forgetting=0.434, sec_per_epoch=102.400, peak_vram_gb=0.840 |
 
 S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x the first 10 % (1.05 for a fine-tune that starts from a converged model, 0.95-1.0 for adaptation); value >= the job's minimum (stored in `results/<run>/result.json`). `loss.jsonl` holds every step.
 
@@ -51,7 +54,7 @@ S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x 
 ## Reproduce
 
 ```bash
-git clone https://github.com/Statera-Workshop/OD_Image_1-Stage_CenterNet od_repo && git -C od_repo checkout f323948
+git clone https://github.com/Statera-Workshop/OD_Image_1-Stage_CenterNet od_repo && git -C od_repo checkout f323948   # FL36 generator + detector code
 export P2_ROOT=$PWD/p2 P2_OD_REPO=$PWD/od_repo   # FL36: generate with od_repo/data_processing_fl36.py into $P2_ROOT/datasets
 cd code && python data_prep.py fl36c && python data_prep.py semseg   # derived FL36-C / FL36_SemSeg
 python det_train.py --method cl_lwf --name cl_b_lwf --epochs 20 --lr 0.0001 --init $P2_ROOT/results/cl_a_fashion/model.pth
