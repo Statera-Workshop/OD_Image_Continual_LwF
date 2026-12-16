@@ -1,0 +1,11 @@
+{
+  "tag": "v1.0",
+  "assets": [
+    {
+      "file": "cl_b_lwf_model.pth",
+      "run": "cl_b_lwf",
+      "sha256": "622de276faf5ba1e770e1c16066cbe3115352683280e5c20fc95ab78e9928571",
+      "bytes": 57833574
+    }
+  ]
+}
