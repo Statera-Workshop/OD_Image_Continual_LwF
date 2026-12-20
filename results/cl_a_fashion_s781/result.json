@@ -1,0 +1,50 @@
+{
+  "model": "cl_a_fashion_s781",
+  "group": "CL",
+  "stage": "S-train",
+  "metric": "mAP50_old10",
+  "value": 0.43410065120780245,
+  "baseline": 0.0,
+  "criteria": {
+    "loss_drop": 0.8,
+    "metric_min": 0.05
+  },
+  "status": "ok",
+  "reason": "",
+  "start": "2026-12-18 21:42:43",
+  "extra": {
+    "method": "cl_a",
+    "args": {
+      "method": "cl_a",
+      "name": "cl_a_fashion_s781",
+      "epochs": 20,
+      "lr": 0.0001,
+      "img": 608,
+      "bs": 2,
+      "accum": 4,
+      "eval_bs": 4,
+      "workers": 4,
+      "pbn_images": 1600,
+      "calib_images": 256,
+      "prune_ratio": 0.3,
+      "rank": 8,
+      "alpha": 16,
+      "ewc_lambda": 0.01,
+      "ewc_images": 256,
+      "lwf_lambda": 1.0,
+      "kd_lambda": 1.0,
+      "buffer": 256,
+      "sizes": "416,512,608"
+    },
+    "train_min": 33.6,
+    "sec_per_epoch": 100.8,
+    "map50_old": 0.43410065120780245,
+    "peak_vram_gb": 0.84,
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+  },
+  "first10_loss": 36.91971825357905,
+  "last10_loss": 1.065247052412758,
+  "steps": 40960,
+  "gpu_h": 0.565,
+  "end": "2026-12-18 22:16:39"
+}
